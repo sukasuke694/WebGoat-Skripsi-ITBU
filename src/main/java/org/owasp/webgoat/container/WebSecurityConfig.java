@@ -39,8 +39,9 @@ public class WebSecurityConfig {
                         "fonts/**",
                         "/plugins/**",
                         "/registration",
-                        "/register.mvc",
-                        "/actuator/**")
+                        "/register.mvc")
+                    .permitAll()
+                    .requestMatchers("/actuator/health")
                     .permitAll()
                     .anyRequest()
                     .authenticated())
