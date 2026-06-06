@@ -8,8 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Base64;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
 @Getter
+@Slf4j
 public class DisplayUser {
   // intended to provide a display version of WebGoatUser for admins to view user attributes
 
@@ -24,6 +26,7 @@ public class DisplayUser {
     try {
       this.userHash = genUserHash(user.getUsername(), user.getPassword(), passwordSalt);
     } catch (Exception ex) {
+      log.error("Failed to generate user hash for user: {}", user.getUsername(), ex);
       this.userHash = "Error generating user hash";
     }
   }

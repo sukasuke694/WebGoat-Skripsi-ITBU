@@ -60,53 +60,46 @@ public class CryptoUtil {
   public static String signMessage(String message, PrivateKey privateKey) {
 
     log.debug("start signMessage");
-    String signature = null;
 
     try {
-      // Initiate signature verification
       Signature instance = Signature.getInstance("SHA256withRSA");
       instance.initSign(privateKey);
       instance.update(message.getBytes("UTF-8"));
 
-      // actual verification against signature
-      signature = new String(Base64.getEncoder().encode(instance.sign()), Charset.forName("UTF-8"));
+      String signature =
+          new String(Base64.getEncoder().encode(instance.sign()), Charset.forName("UTF-8"));
 
-      log.info("signe the signature with result: {}", signature);
+      log.info("Signed the message successfully");
+      log.debug("end signMessage");
+      return signature;
     } catch (Exception e) {
       log.error("Signature signing failed", e);
+      throw new IllegalStateException("Failed to sign message", e);
     }
-
-    log.debug("end signMessage");
-    return signature;
   }
 
   public static boolean verifyMessage(
       String message, String base64EncSignature, PublicKey publicKey) {
 
     log.debug("start verifyMessage");
-    boolean result = false;
 
     try {
-
       base64EncSignature = base64EncSignature.replace("\r", "").replace("\n", "").replace(" ", "");
-      // get raw signature from base64 encrypted string in header
       byte[] decodedSignature = Base64.getDecoder().decode(base64EncSignature);
 
-      // Initiate signature verification
       Signature instance = Signature.getInstance("SHA256withRSA");
       instance.initVerify(publicKey);
       instance.update(message.getBytes("UTF-8"));
 
-      // actual verification against signature
-      result = instance.verify(decodedSignature);
+      boolean result = instance.verify(decodedSignature);
 
       log.info("Verified the signature with result: {}", result);
+      log.debug("end verifyMessage");
+      return result;
     } catch (Exception e) {
       log.error("Signature verification failed", e);
+      return false;
     }
-
-    log.debug("end verifyMessage");
-    return result;
   }
 
   public static boolean verifyAssignment(String modulus, String signature, PublicKey publicKey) {

@@ -60,7 +60,7 @@ public class BlindSendFileAssignment implements AssignmentEndpoint, Initializabl
     try {
       Files.writeString(new File(targetDirectory, "secret.txt").toPath(), fileContents, UTF_8);
     } catch (IOException e) {
-      log.error("Unable to write 'secret.txt' to '{}", targetDirectory);
+      log.error("Unable to write 'secret.txt' to '{}'", targetDirectory, e);
     }
   }
 

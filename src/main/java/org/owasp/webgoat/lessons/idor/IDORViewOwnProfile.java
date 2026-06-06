@@ -44,7 +44,8 @@ public class IDORViewOwnProfile {
             "You do not have privileges to view the profile. Authenticate as tom first please.");
       }
     } catch (Exception ex) {
-      log.error("something went wrong: {}", ex.getMessage());
+      log.error("Error retrieving IDOR profile", ex);
+      details.put("error", "An unexpected error occurred while retrieving the profile.");
     }
     return details;
   }

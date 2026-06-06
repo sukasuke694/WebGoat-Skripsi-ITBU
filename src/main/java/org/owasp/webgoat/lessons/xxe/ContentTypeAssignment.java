@@ -13,6 +13,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.exec.OS;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.owasp.webgoat.container.CurrentUser;
@@ -28,6 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@Slf4j
 @AssignmentHints({"xxe.hints.content.type.xxe.1", "xxe.hints.content.type.xxe.2"})
 public class ContentTypeAssignment implements AssignmentEndpoint {
 
@@ -76,6 +78,7 @@ public class ContentTypeAssignment implements AssignmentEndpoint {
     try {
       return of(mapper.readValue(comment, Comment.class));
     } catch (IOException e) {
+      log.debug("Failed to parse comment as JSON (user may be submitting XML instead): {}", e.getMessage());
       return empty();
     }
   }

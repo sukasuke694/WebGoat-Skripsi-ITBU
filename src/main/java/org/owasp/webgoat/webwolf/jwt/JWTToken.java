@@ -17,6 +17,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 import org.jose4j.jws.JsonWebSignature;
 import org.jose4j.jwt.consumer.InvalidJwtException;
 import org.jose4j.jwt.consumer.JwtConsumer;
@@ -30,6 +31,7 @@ import org.jose4j.lang.JoseException;
 @Getter
 @Setter
 @Builder(toBuilder = true)
+@Slf4j
 public class JWTToken {
 
   private String encoded = "";
@@ -96,7 +98,7 @@ public class JWTToken {
         builder.encoded(jws.getCompactSerialization());
         builder.signatureValid(true);
       } catch (JoseException e) {
-        // Do nothing
+        log.warn("Failed to serialize JWS token: {}", e.getMessage());
       }
     }
     return builder.build();

@@ -87,7 +87,7 @@ public class Salaries {
     } catch (XPathExpressionException e) {
       log.error("Unable to parse xml", e);
     } catch (IOException e) {
-      log.error("Unable to read employees.xml at location: '{}'", d);
+      log.error("Unable to read employees.xml at location: '{}'", d, e);
     }
     return json;
   }
