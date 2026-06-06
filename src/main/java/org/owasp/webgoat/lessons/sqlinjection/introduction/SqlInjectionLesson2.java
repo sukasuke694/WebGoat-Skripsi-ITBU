@@ -13,6 +13,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import org.owasp.webgoat.container.LessonDataSource;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
@@ -53,7 +54,7 @@ public class SqlInjectionLesson2 implements AssignmentEndpoint {
 
       if (results.getString("department").equals("Marketing")) {
         output.append("<span class='feedback-positive'>" + query + "</span>");
-        output.append(SqlInjectionLesson8.generateTable(results));
+        output.append(SqlInjectionUtils.generateTable(results));
         return success(this).feedback("sql-injection.2.success").output(output.toString()).build();
       } else {
         return failed(this).feedback("sql-injection.2.failed").output(output.toString()).build();

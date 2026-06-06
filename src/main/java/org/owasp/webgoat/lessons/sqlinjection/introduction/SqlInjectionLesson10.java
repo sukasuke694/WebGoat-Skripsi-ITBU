@@ -12,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import org.owasp.webgoat.container.LessonDataSource;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
@@ -57,7 +58,7 @@ public class SqlInjectionLesson10 implements AssignmentEndpoint {
 
         if (results.getStatement() != null) {
           results.first();
-          output.append(SqlInjectionLesson8.generateTable(results));
+          output.append(SqlInjectionUtils.generateTable(results));
           return failed(this)
               .feedback("sql-injection.10.entries")
               .output(output.toString())

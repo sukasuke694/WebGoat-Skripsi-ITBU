@@ -16,7 +16,7 @@ import org.owasp.webgoat.container.LessonDataSource;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
-import org.owasp.webgoat.lessons.sqlinjection.introduction.SqlInjectionLesson5a;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -82,7 +82,7 @@ public class SqlInjectionLesson6a implements AssignmentEndpoint {
       StringBuilder output = new StringBuilder();
       String appendingWhenSucceded = this.appendSuccededMessage(usedUnion);
 
-      output.append(SqlInjectionLesson5a.writeTable(results, resultsMetaData));
+      output.append(SqlInjectionUtils.writeTable(results, resultsMetaData));
       results.last();
 
       return verifySqlInjection(output, appendingWhenSucceded, query);

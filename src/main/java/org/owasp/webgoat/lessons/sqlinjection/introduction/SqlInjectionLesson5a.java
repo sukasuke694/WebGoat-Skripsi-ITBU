@@ -9,6 +9,7 @@ import static org.owasp.webgoat.container.assignments.AttackResultBuilder.succes
 
 import java.sql.*;
 import org.owasp.webgoat.container.LessonDataSource;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
@@ -55,7 +56,7 @@ public class SqlInjectionLesson5a implements AssignmentEndpoint {
           ResultSetMetaData resultsMetaData = results.getMetaData();
           StringBuilder output = new StringBuilder();
 
-          output.append(writeTable(results, resultsMetaData));
+          output.append(SqlInjectionUtils.writeTable(results, resultsMetaData));
           results.last();
 
           // If they get back more than one user they succeeded
@@ -85,37 +86,4 @@ public class SqlInjectionLesson5a implements AssignmentEndpoint {
     }
   }
 
-  public static String writeTable(ResultSet results, ResultSetMetaData resultsMetaData)
-      throws SQLException {
-    int numColumns = resultsMetaData.getColumnCount();
-    results.beforeFirst();
-    StringBuilder t = new StringBuilder();
-    t.append("<p>");
-
-    if (results.next()) {
-      for (int i = 1; i < (numColumns + 1); i++) {
-        t.append(resultsMetaData.getColumnName(i));
-        t.append(", ");
-      }
-
-      t.append("<br />");
-      results.beforeFirst();
-
-      while (results.next()) {
-
-        for (int i = 1; i < (numColumns + 1); i++) {
-          t.append(results.getString(i));
-          t.append(", ");
-        }
-
-        t.append("<br />");
-      }
-
-    } else {
-      t.append("Query Successful; however no data was returned from this query.");
-    }
-
-    t.append("</p>");
-    return (t.toString());
-  }
 }
