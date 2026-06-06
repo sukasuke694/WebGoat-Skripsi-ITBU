@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -29,6 +30,7 @@ import org.springframework.web.client.RestTemplate;
  * @since 8/20/17.
  */
 @RestController
+@Slf4j
 public class ResetLinkAssignmentForgotPassword implements AssignmentEndpoint {
 
   private final RestTemplate restTemplate;
@@ -97,7 +99,7 @@ public class ResetLinkAssignmentForgotPassword implements AssignmentEndpoint {
               httpEntity,
               Void.class);
     } catch (Exception e) {
-      // don't care
+      log.debug("Failed to simulate clicking reset link (expected in some scenarios): {}", e.getMessage());
     }
   }
 }

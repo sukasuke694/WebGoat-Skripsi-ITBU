@@ -86,6 +86,7 @@ public class MvcConfiguration implements WebMvcConfigurer {
               return new StringTemplateResource(
                   new String(is.readAllBytes(), StandardCharsets.UTF_8));
             } catch (IOException e) {
+              log.trace("Template resource not found: {}", resourceName);
               return null;
             }
           }

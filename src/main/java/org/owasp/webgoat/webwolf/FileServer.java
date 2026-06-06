@@ -123,6 +123,7 @@ public class FileServer {
       ZonedDateTime zonedDateTime = creationTime.toInstant().atZone(timezone.toZoneId());
       return dateTimeFormatter.format(zonedDateTime);
     } catch (IOException e) {
+      log.debug("Unable to read creation time for file: {}", file.getName(), e);
       return "unknown";
     }
   }

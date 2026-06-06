@@ -17,6 +17,7 @@ import java.util.Base64;
 import java.util.List;
 import lombok.Getter;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FilenameUtils;
 import org.owasp.webgoat.container.CurrentUsername;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
@@ -29,6 +30,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 @Getter
+@Slf4j
 public class ProfileUploadBase implements AssignmentEndpoint {
 
   private final String webGoatHomeDirectory;
@@ -112,6 +114,7 @@ public class ProfileUploadBase implements AssignmentEndpoint {
                 try (var inputStream = new FileInputStream(profileDirectoryFiles[0])) {
                   return Base64.getEncoder().encode(FileCopyUtils.copyToByteArray(inputStream));
                 } catch (IOException e) {
+                  log.warn("Failed to read profile picture, falling back to default: {}", e.getMessage());
                   return defaultImage();
                 }
               })
