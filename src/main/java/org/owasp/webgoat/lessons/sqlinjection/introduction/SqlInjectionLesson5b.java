@@ -10,6 +10,7 @@ import static org.owasp.webgoat.container.assignments.AttackResultBuilder.succes
 import java.io.IOException;
 import java.sql.*;
 import org.owasp.webgoat.container.LessonDataSource;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
@@ -72,7 +73,7 @@ public class SqlInjectionLesson5b implements AssignmentEndpoint {
           ResultSetMetaData resultsMetaData = results.getMetaData();
           StringBuilder output = new StringBuilder();
 
-          output.append(SqlInjectionLesson5a.writeTable(results, resultsMetaData));
+          output.append(SqlInjectionUtils.writeTable(results, resultsMetaData));
           results.last();
 
           // If they get back more than one user they succeeded

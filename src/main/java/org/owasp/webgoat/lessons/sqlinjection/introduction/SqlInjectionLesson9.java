@@ -14,6 +14,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import org.owasp.webgoat.container.LessonDataSource;
+import org.owasp.webgoat.lessons.sqlinjection.SqlInjectionUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
@@ -61,7 +62,7 @@ public class SqlInjectionLesson9 implements AssignmentEndpoint {
       connection.setAutoCommit(false);
       // do injectable query
       Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);
-      SqlInjectionLesson8.log(connection, queryInjection);
+      SqlInjectionUtils.log(connection, queryInjection);
       statement.execute(queryInjection);
       // check new sum of salaries other employees and new salaries of John
       int newJohnSalary = this.getJohnSalary(connection);
@@ -72,7 +73,7 @@ public class SqlInjectionLesson9 implements AssignmentEndpoint {
         connection.commit(); // need execute not executeQuery
         connection.setAutoCommit(true);
         output.append(
-            SqlInjectionLesson8.generateTable(this.getEmployeesDataOrderBySalaryDesc(connection)));
+            SqlInjectionUtils.generateTable(this.getEmployeesDataOrderBySalaryDesc(connection)));
         return success(this).feedback("sql-injection.9.success").output(output.toString()).build();
       }
       // failed roolback
@@ -80,7 +81,7 @@ public class SqlInjectionLesson9 implements AssignmentEndpoint {
       return failed(this)
           .feedback("sql-injection.9.one")
           .output(
-              SqlInjectionLesson8.generateTable(this.getEmployeesDataOrderBySalaryDesc(connection)))
+              SqlInjectionUtils.generateTable(this.getEmployeesDataOrderBySalaryDesc(connection)))
           .build();
     } catch (SQLException e) {
       return failed(this)
